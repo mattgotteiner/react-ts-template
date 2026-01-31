@@ -1,6 +1,8 @@
-# Local SPA Template
+# React TS Template
 
 A modern React + TypeScript SPA template built with Vite, ready for GitHub Copilot agents.
+
+> Based on [Vite's official React TypeScript template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts)
 
 ## Features
 
@@ -30,7 +32,7 @@ winget install Schniz.fnm
 ```bash
 # Clone this repository
 git clone <your-repo-url>
-cd local-spa-template
+cd react-ts-template
 
 # Install Node.js (uses .node-version file)
 fnm use
