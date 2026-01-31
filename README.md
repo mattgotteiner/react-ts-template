@@ -1,0 +1,145 @@
+# Local SPA Template
+
+A modern React + TypeScript SPA template built with Vite, ready for GitHub Copilot agents.
+
+## Features
+
+- **React 19** - Latest React with modern features
+- **TypeScript** - Strict mode enabled for type safety
+- **Vite 6** - Lightning-fast development and builds
+- **Vitest 3** - Fast unit testing with React Testing Library
+- **ESLint** - Code linting with React-specific rules
+- **GitHub Actions** - CI/CD with automatic GitHub Pages deployment
+- **Agent-Ready** - AGENTS.md and copilot-instructions.md for AI coding assistants
+
+## Prerequisites
+
+- **Node.js 22+** - Use [fnm](https://github.com/Schniz/fnm) or [nvm](https://github.com/nvm-sh/nvm)
+
+```bash
+# Install fnm (Fast Node Manager)
+# macOS/Linux
+curl -fsSL https://fnm.vercel.app/install | bash
+
+# Windows (PowerShell)
+winget install Schniz.fnm
+```
+
+## Quick Start
+
+```bash
+# Clone this repository
+git clone <your-repo-url>
+cd local-spa-template
+
+# Install Node.js (uses .node-version file)
+fnm use
+
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+```
+
+Open http://localhost:5173 to see the app.
+
+## Available Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start development server |
+| `npm run build` | Build for production |
+| `npm run preview` | Preview production build |
+| `npm run test` | Run tests in watch mode |
+| `npm run test:run` | Run tests once |
+| `npm run lint` | Lint code with ESLint |
+
+## Project Structure
+
+```
+├── .github/
+│   ├── workflows/
+│   │   ├── ci.yml              # CI pipeline (lint, test, build)
+│   │   └── deploy.yml          # Deploy to GitHub Pages
+│   └── copilot-instructions.md # GitHub Copilot instructions
+├── public/                     # Static files
+├── src/
+│   ├── assets/                 # Images and SVGs
+│   ├── test/                   # Test setup
+│   ├── App.tsx                 # Main component
+│   ├── App.test.tsx            # App tests
+│   ├── main.tsx                # Entry point
+│   └── *.css                   # Styles
+├── .node-version               # Node version for fnm
+├── .nvmrc                      # Node version for nvm
+├── AGENTS.md                   # AI coding agent instructions
+├── index.html                  # HTML entry point
+├── package.json
+├── tsconfig.json               # TypeScript config
+└── vite.config.ts              # Vite + Vitest config
+```
+
+## Development Workflow
+
+### Before Committing
+
+```bash
+npm run lint          # Check for lint errors
+npm run test:run      # Run all tests
+npx tsc --noEmit      # Type check
+```
+
+### Adding New Components
+
+1. Create component in `src/components/`
+2. Add tests in the same directory
+3. Run tests to verify
+
+```bash
+# Example structure
+src/components/Button/
+├── Button.tsx
+├── Button.test.tsx
+└── Button.css
+```
+
+## Deployment
+
+### GitHub Pages
+
+The repository is configured for automatic deployment to GitHub Pages:
+
+1. Push to `main` branch
+2. GitHub Actions runs CI (lint, test, build)
+3. If successful, deploying built files to GitHub Pages
+
+### Manual Setup
+
+1. Go to repository **Settings** → **Pages**
+2. Under **Build and deployment**, select **GitHub Actions**
+3. The workflow will automatically deploy on the next push to `main`
+
+## AI Agent Support
+
+This repository includes configuration files for AI coding agents:
+
+- **AGENTS.md** - Detailed instructions for AI agents (commands, code style, boundaries)
+- **.github/copilot-instructions.md** - GitHub Copilot-specific instructions
+
+These files help AI assistants understand the project structure, coding conventions, and what they should/shouldn't modify.
+
+## Tech Stack
+
+| Technology | Version | Purpose |
+|------------|---------|---------|
+| React | 19.x | UI library |
+| TypeScript | 5.7.x | Type safety |
+| Vite | 6.x | Build tool |
+| Vitest | 3.x | Test framework |
+| ESLint | 9.x | Code linting |
+| React Testing Library | 16.x | Component testing |
+
+## License
+
+MIT
