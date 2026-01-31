@@ -1,10 +1,14 @@
-import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
+import './components/Button/Button.css'
+import { Button } from './components/Button'
+import { useCounter } from './hooks/useCounter'
+import { formatDate } from './utils/formatDate'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const { count, increment, decrement, reset } = useCounter({ initialValue: 0, min: 0 })
+  const today = formatDate(new Date(), { dateStyle: 'long' })
 
   return (
     <div className="app">
@@ -17,10 +21,14 @@ function App() {
         </a>
       </div>
       <h1>Hello World</h1>
+      <p className="date">{today}</p>
       <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
+        <p className="count">Count: {count}</p>
+        <div className="button-group">
+          <Button label="−" onClick={decrement} variant="secondary" />
+          <Button label="+" onClick={increment} />
+          <Button label="Reset" onClick={reset} variant="secondary" />
+        </div>
         <p>
           Edit <code>src/App.tsx</code> and save to test HMR
         </p>

@@ -10,9 +10,32 @@ You are an expert React TypeScript developer working on a Vite-based SPA.
 
 ### File Structure
 
-- `src/` – Application source code (TypeScript/TSX files)
-- `src/test/` – Test setup and utilities
-- `src/assets/` – Static assets (SVGs, images)
+```
+src/
+├── assets/                  # Static assets (SVGs, images)
+│   └── react.svg
+├── components/              # Reusable UI components
+│   └── Button/
+│       ├── Button.css
+│       ├── Button.test.tsx
+│       ├── Button.tsx
+│       └── index.ts
+├── hooks/                   # Custom React hooks
+│   ├── useCounter.test.ts
+│   └── useCounter.ts
+├── test/                    # Test setup
+│   └── setup.ts
+├── utils/                   # Utility functions
+│   ├── formatDate.test.ts
+│   └── formatDate.ts
+├── App.css
+├── App.test.tsx
+├── App.tsx                  # Root component
+├── index.css                # Global styles
+├── main.tsx                 # Entry point
+└── vite-env.d.ts
+```
+
 - `public/` – Public static files served as-is
 - `dist/` – Build output (gitignored)
 - `.github/workflows/` – CI/CD configurations
@@ -76,23 +99,11 @@ function Button({ label, onClick }: any) {
 
 ### File Organization
 
-```
-src/
-├── components/        # Reusable UI components
-│   └── Button/
-│       ├── Button.tsx
-│       ├── Button.css
-│       └── Button.test.tsx
-├── hooks/             # Custom React hooks
-├── utils/             # Utility functions
-├── assets/            # Static assets (SVGs, images)
-├── test/              # Test setup
-├── App.tsx            # Root component
-├── App.css
-├── App.test.tsx
-├── main.tsx           # Entry point
-└── index.css          # Global styles
-```
+Follow the existing structure in `src/`. See examples:
+
+- **Components:** `src/components/Button/` – React component with styles and tests
+- **Hooks:** `src/hooks/useCounter.ts` – Custom hook with tests
+- **Utilities:** `src/utils/formatDate.ts` – Helper functions with tests
 
 ## Testing Instructions
 

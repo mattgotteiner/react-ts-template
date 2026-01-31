@@ -59,25 +59,44 @@ Open http://localhost:5173 to see the app.
 
 ```
 ├── .github/
-│   ├── workflows/
-│   │   ├── ci.yml              # CI pipeline (lint, test, build)
-│   │   └── deploy.yml          # Deploy to GitHub Pages
-│   └── copilot-instructions.md # GitHub Copilot instructions
-├── public/                     # Static files
+│   ├── copilot-instructions.md    # GitHub Copilot instructions
+│   └── workflows/
+│       ├── ci.yml                  # CI pipeline (lint, test, build)
+│       └── deploy.yml              # Deploy to GitHub Pages
+├── public/                         # Static files served as-is
 ├── src/
-│   ├── assets/                 # Images and SVGs
-│   ├── test/                   # Test setup
-│   ├── App.tsx                 # Main component
-│   ├── App.test.tsx            # App tests
-│   ├── main.tsx                # Entry point
-│   └── *.css                   # Styles
-├── .node-version               # Node version for fnm
-├── .nvmrc                      # Node version for nvm
-├── AGENTS.md                   # AI coding agent instructions
-├── index.html                  # HTML entry point
-├── package.json
-├── tsconfig.json               # TypeScript config
-└── vite.config.ts              # Vite + Vitest config
+│   ├── assets/
+│   │   └── react.svg               # Example static asset
+│   ├── components/
+│   │   └── Button/
+│   │       ├── Button.css          # Component styles
+│   │       ├── Button.test.tsx     # Component tests
+│   │       ├── Button.tsx          # Component implementation
+│   │       └── index.ts            # Barrel export
+│   ├── hooks/
+│   │   ├── useCounter.test.ts      # Hook tests
+│   │   └── useCounter.ts           # Example custom hook
+│   ├── test/
+│   │   └── setup.ts                # Vitest setup
+│   ├── utils/
+│   │   ├── formatDate.test.ts      # Utility tests
+│   │   └── formatDate.ts           # Example utility functions
+│   ├── App.css                     # App component styles
+│   ├── App.test.tsx                # App tests
+│   ├── App.tsx                     # Root component
+│   ├── index.css                   # Global styles
+│   ├── main.tsx                    # Entry point
+│   └── vite-env.d.ts               # Vite type definitions
+├── .node-version                   # Node version for fnm
+├── .nvmrc                          # Node version for nvm
+├── AGENTS.md                       # AI coding agent instructions
+├── eslint.config.js                # ESLint configuration
+├── index.html                      # HTML entry point
+├── package.json                    # Dependencies and scripts
+├── tsconfig.app.json               # App TypeScript config
+├── tsconfig.json                   # Base TypeScript config
+├── tsconfig.node.json              # Node TypeScript config
+└── vite.config.ts                  # Vite + Vitest config
 ```
 
 ## Development Workflow
@@ -96,13 +115,7 @@ npx tsc --noEmit      # Type check
 2. Add tests in the same directory
 3. Run tests to verify
 
-```bash
-# Example structure
-src/components/Button/
-├── Button.tsx
-├── Button.test.tsx
-└── Button.css
-```
+See `src/components/Button/` for an example component with tests.
 
 ## Deployment
 

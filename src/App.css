@@ -27,7 +27,26 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
+  .logo.react {
     animation: logo-spin infinite 20s linear;
   }
+}
+
+.date {
+  color: #888;
+  font-size: 0.9em;
+  margin-top: -0.5em;
+}
+
+.count {
+  font-size: 1.5em;
+  font-weight: 600;
+  margin-bottom: 0.5em;
+}
+
+.button-group {
+  display: flex;
+  gap: 0.5em;
+  justify-content: center;
+  margin-bottom: 1em;
 }
