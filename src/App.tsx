@@ -1,5 +1,5 @@
 import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import viteLogo from '/favicon.svg'
 import './App.css'
 import './components/Button/Button.css'
 import { Button } from './components/Button'

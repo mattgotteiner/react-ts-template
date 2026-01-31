@@ -50,9 +50,9 @@ Open http://localhost:5173 to see the app.
 
 | Command | Description |
 |---------|-------------|
-| `npm run dev` | Start development server |
-| `npm run build` | Build for production |
-| `npm run preview` | Preview production build |
+| `npm run dev` | Start dev server with HMR; serves unbundled source for fast iteration |
+| `npm run build` | Build for production to `dist/` |
+| `npm run preview` | Serve built `dist/` locally for final QA (run `build` first) |
 | `npm run test` | Run tests in watch mode |
 | `npm run test:run` | Run tests once |
 | `npm run lint` | Lint code with ESLint |

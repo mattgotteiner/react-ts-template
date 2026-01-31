@@ -45,9 +45,9 @@ src/
 | Command | Purpose |
 |---------|---------|
 | `npm install` | Install dependencies |
-| `npm run dev` | Start development server (http://localhost:5173) |
+| `npm run dev` | Start dev server with HMR; serves unbundled source for fast iteration |
 | `npm run build` | TypeScript check + production build to `dist/` |
-| `npm run preview` | Preview production build locally |
+| `npm run preview` | Serve built `dist/` locally for final QA (run `build` first) |
 | `npm run test` | Run tests in watch mode |
 | `npm run test:run` | Run tests once (CI mode) |
 | `npm run lint` | Run ESLint |

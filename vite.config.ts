@@ -12,7 +12,7 @@ export default defineConfig({
   base: './',
   resolve: {
     alias: {
-      '/vite.svg': resolve(__dirname, 'public/vite.svg'),
+      '/favicon.svg': resolve(__dirname, 'public/favicon.svg'),
     },
   },
   build: {
