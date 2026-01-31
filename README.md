@@ -123,17 +123,14 @@ See `src/components/Button/` for an example component with tests.
 
 ### GitHub Pages
 
-The repository is configured for automatic deployment to GitHub Pages:
+The repository is configured for automatic deployment to GitHub Pages.
 
-1. Push to `main` branch
-2. GitHub Actions runs CI (lint, test, build)
-3. If successful, deploying built files to GitHub Pages
-
-### Manual Setup
+**First-time setup (required):**
 
 1. Go to repository **Settings** → **Pages**
-2. Under **Build and deployment**, select **GitHub Actions**
-3. The workflow will automatically deploy on the next push to `main`
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**
+
+Once enabled, every push to `main` will automatically build and deploy your site.
 
 ## AI Agent Support
 
