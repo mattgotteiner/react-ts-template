@@ -23,11 +23,19 @@ src/
 ├── hooks/                   # Custom React hooks
 │   ├── useCounter.test.ts
 │   └── useCounter.ts
+│   ├── useIsMobile.test.ts
+│   └── useIsMobile.ts
 ├── test/                    # Test setup
+│   ├── fixtures/
+│   │   └── example.json
+│   ├── helpers.test.ts
+│   ├── helpers.ts
 │   └── setup.ts
 ├── utils/                   # Utility functions
 │   ├── formatDate.test.ts
 │   └── formatDate.ts
+│   ├── localStorage.test.ts
+│   └── localStorage.ts
 ├── App.css
 ├── App.test.tsx
 ├── App.tsx                  # Root component
@@ -51,7 +59,7 @@ src/
 | `npm run test` | Run tests in watch mode |
 | `npm run test:run` | Run tests once (CI mode) |
 | `npm run lint` | Run ESLint |
-| `npx tsc --noEmit` | Type-check without emitting |
+| `npm run typecheck` | Type-check without emitting |
 
 ## Code Style
 
@@ -103,12 +111,17 @@ Follow the existing structure in `src/`. See examples:
 
 - **Components:** `src/components/Button/` – React component with styles and tests
 - **Hooks:** `src/hooks/useCounter.ts` – Custom hook with tests
+- **Responsive hooks:** `src/hooks/useIsMobile.ts` – `matchMedia`-based hook with cleanup tests
 - **Utilities:** `src/utils/formatDate.ts` – Helper functions with tests
+- **Storage helpers:** `src/utils/localStorage.ts` – Typed localStorage helpers with tests
+- **Test fixtures:** `src/test/helpers.ts` – Fixture loading utilities for Vitest
 
 ## Testing Instructions
 
 - Tests use Vitest + React Testing Library
 - Test files should be co-located with source files or in `src/test/`
+- `src/test/setup.ts` provides shared browser mocks such as `window.matchMedia`
+- Use `src/test/helpers.ts` and `src/test/fixtures/` for fixture-driven tests when useful
 - Run `npm run test:run` before committing
 - All tests must pass before merging
 

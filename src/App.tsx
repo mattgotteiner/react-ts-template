@@ -4,10 +4,12 @@ import './App.css'
 import './components/Button/Button.css'
 import { Button } from './components/Button'
 import { useCounter } from './hooks/useCounter'
+import { useIsMobile } from './hooks/useIsMobile'
 import { formatDate } from './utils/formatDate'
 
 function App() {
   const { count, increment, decrement, reset } = useCounter({ initialValue: 0, min: 0 })
+  const isMobile = useIsMobile()
   const today = formatDate(new Date(), { dateStyle: 'long' })
 
   return (
@@ -22,6 +24,7 @@ function App() {
       </div>
       <h1>Hello World</h1>
       <p className="date">{today}</p>
+      <p className="date">Viewport example: {isMobile ? 'Mobile' : 'Desktop'}</p>
       <div className="card">
         <p className="count">Count: {count}</p>
         <div className="button-group">
