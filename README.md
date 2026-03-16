@@ -13,6 +13,7 @@ A modern React + TypeScript SPA template built with Vite, ready for GitHub Copil
 - **ESLint** - Code linting with React-specific rules
 - **GitHub Actions** - CI/CD with automatic GitHub Pages deployment
 - **Agent-Ready** - AGENTS.md and copilot-instructions.md for AI coding assistants
+- **Reusable Patterns** - Example hook, storage helpers, and test fixture utilities
 
 ## Prerequisites
 
@@ -56,6 +57,7 @@ Open http://localhost:5173 to see the app.
 | `npm run test` | Run tests in watch mode |
 | `npm run test:run` | Run tests once |
 | `npm run lint` | Lint code with ESLint |
+| `npm run typecheck` | Type-check the app without emitting files |
 
 ## Project Structure
 
@@ -78,11 +80,19 @@ Open http://localhost:5173 to see the app.
 │   ├── hooks/
 │   │   ├── useCounter.test.ts      # Hook tests
 │   │   └── useCounter.ts           # Example custom hook
+│   │   ├── useIsMobile.test.ts     # Responsive hook tests
+│   │   └── useIsMobile.ts          # Example responsive hook
 │   ├── test/
-│   │   └── setup.ts                # Vitest setup
+│   │   ├── fixtures/
+│   │   │   └── example.json        # Example test fixture
+│   │   ├── helpers.test.ts         # Test helper tests
+│   │   ├── helpers.ts              # Generic fixture loading helpers
+│   │   └── setup.ts                # Vitest setup + window mocks
 │   ├── utils/
 │   │   ├── formatDate.test.ts      # Utility tests
 │   │   └── formatDate.ts           # Example utility functions
+│   │   ├── localStorage.test.ts    # localStorage helper tests
+│   │   └── localStorage.ts         # Generic localStorage helpers
 │   ├── App.css                     # App component styles
 │   ├── App.test.tsx                # App tests
 │   ├── App.tsx                     # Root component
@@ -108,7 +118,7 @@ Open http://localhost:5173 to see the app.
 ```bash
 npm run lint          # Check for lint errors
 npm run test:run      # Run all tests
-npx tsc --noEmit      # Type check
+npm run typecheck     # Type check
 ```
 
 ### Adding New Components
@@ -118,6 +128,13 @@ npx tsc --noEmit      # Type check
 3. Run tests to verify
 
 See `src/components/Button/` for an example component with tests.
+
+### Example Patterns Included
+
+- `src/hooks/useIsMobile.ts` shows a responsive hook pattern backed by `matchMedia`
+- `src/utils/localStorage.ts` shows typed localStorage helpers with safe fallbacks
+- `src/test/helpers.ts` shows how to load fixture files from `src/test/fixtures/`
+- `src/test/setup.ts` includes a default `matchMedia` mock for viewport-aware tests
 
 ## Deployment
 
